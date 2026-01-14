@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<a href="{% url 'home' %}" class="btn btn-outline-secondary mb-3">
+  ← Back to Products
+</a>
+
+<h2>Your Orders</h2>
+
+{% if orders %}
+<table class="table table-striped">
+  <tr>
+    <th>Order ID</th>
+    <th>Total</th>
+    <th>Status</th>
+  </tr>
+  {% for order in orders %}
+  <tr>
+    <td>#{{ order.id }}</td>
+    <td>₹ {{ order.total }}</td>
+    <td>{{ order.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>You have no orders yet.</p>
+{% endif %}
+
+{% endblock %}

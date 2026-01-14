@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<a href="{% url 'home' %}" class="text-decoration-none mb-3 d-inline-block">
+  ← Continue Shopping
+</a>
+
+<h4>Your Cart</h4>
+
+{% if items %}
+<table class="table align-middle">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Price</th>
+      <th></th>
+    </tr>
+  </thead>
+  {% for item in items %}
+  <tr>
+    <td>{{ item.product.name }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>₹ {{ item.product.price }}</td>
+    <td>
+      <a href="/cart/remove/{{ item.id }}/" class="btn btn-sm btn-outline-danger">
+        Remove
+      </a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="text-end">
+  <h5>Total: ₹ {{ total }}</h5>
+  <a href="/orders/checkout/" class="btn btn-success btn-lg">
+    Place Order
+  </a>
+</div>
+
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<a href="{% url 'home' %}" class="text-decoration-none mb-3 d-inline-block">
+  ← Back to Products
+</a>
+
+<div class="row">
+  <div class="col-md-5">
+    <img src="{{ product.image.url }}" class="img-fluid border rounded">
+  </div>
+
+  <div class="col-md-7">
+    <h4>{{ product.name }}</h4>
+    <h5 class="text-success mb-3">₹ {{ product.price }}</h5>
+
+    {% if product.stock > 0 %}
+      <span class="badge bg-success mb-3">In Stock</span>
+
+      <form method="post" action="/cart/add/{{ product.id }}/">
+        {% csrf_token %}
+
+        <!-- Color -->
+        <div class="mb-3">
+          <label class="fw-bold">Color</label><br>
+          <span class="badge bg-dark me-2">Black</span>
+          <span class="badge bg-primary me-2">Blue</span>
+          <span class="badge bg-warning text-dark">Brown</span>
+        </div>
+
+        <!-- Quantity -->
+        <div class="mb-3">
+          <label class="fw-bold">Quantity</label>
+          <input type="number" name="quantity" value="1" min="1"
+                 max="{{ product.stock }}" class="form-control w-25">
+        </div>
+
+        <button class="btn btn-warning btn-lg me-2">
+          Add to Cart
+        </button>
+      </form>
+    {% else %}
+      <span class="badge bg-danger">Out of Stock</span>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

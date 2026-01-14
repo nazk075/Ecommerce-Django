@@ -1,0 +1,20 @@
+body {
+    background-color: #f1f3f6;
+}
+
+.product-card {
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+.product-img {
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 0.95rem;
+}
